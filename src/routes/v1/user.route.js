@@ -6,8 +6,6 @@ import { ValidateMiddleware } from "../../middlewares/index.js";
 
 const router = express.Router();
 
-
-
 router.get(
   "/profile",
   AuthMiddleware.verifyUser,

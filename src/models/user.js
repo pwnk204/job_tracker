@@ -3,6 +3,13 @@ import bcrypt from "bcryptjs";
 
 export default (sequelize, DataTypes) => {
   class User extends Model {
+    static associate(models) {
+      User.hasMany(models.JobApplication, {
+        foreignKey: "userId",
+        as: "jobApplications",
+        onDelete: "CASCADE",
+      });
+    }
     async validatePassword(enteredPassword) {
       return await bcrypt.compare(enteredPassword, this.password);
     }

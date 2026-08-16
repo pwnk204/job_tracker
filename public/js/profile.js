@@ -1,4 +1,4 @@
-
+const BASE_API_URL = '/api/v1'
 const token = localStorage.getItem('jobTrackerToken');
 
 if (!token) {
@@ -20,7 +20,7 @@ const profileMessage = document.getElementById('profileMessage');
 
 async function loadProfile() {
   try {
-    const response = await axios.get('/api/users/profile');
+    const response = await axios.get(`${BASE_API_URL}/users/profile`);
     const user = response.data.data;
 
     
@@ -57,7 +57,7 @@ document.getElementById('profileForm').addEventListener('submit', async (e) => {
       careerGoals: careerGoalsInput.value
     };
 
-    await axios.put('/api/users/profile', payload);
+    await axios.put(`${BASE_API_URL}/users/profile`, payload);
     
     profileMessage.textContent = 'Profile updated successfully!';
     profileMessage.style.color = '#00796b'; 

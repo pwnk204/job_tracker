@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Job Tracker</title>
+    <link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body style="display: block;">
+
+    <nav class="navbar">
+        <a href="/dashboard.html" class="navbar-brand">Job Tracker</a>
+        <div class="navbar-links">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/profile.html">Profile</a>
+            <a href="#" id="logoutNavBtn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container" style="max-width: 1000px;">
+        <div class="header-flex">
+            <h2>My Applications</h2>
+            <a href="/application-form.html" style="text-decoration: none;">
+                <button class="btn-primary" style="width: auto; padding: 10px 20px;">+ Add Application</button>
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Location</th>
+                        <th>Salary</th>
+                        <th>Status</th>
+                        <th>Date Saved</th>
+                        <th>Date Applied</th>
+                        <th>Follow Up</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="applicationsTableBody">
+
+                </tbody>
+            </table>
+            <p id="noDataMsg" style="text-align: center; padding: 20px; color: var(--text-light); display: none;">
+                No applications found. Add one to get started!
+            </p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>

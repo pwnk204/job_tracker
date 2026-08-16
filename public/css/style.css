@@ -207,3 +207,100 @@ textarea.form-control:focus {
   outline: none;
   border-color: var(--primary-color);
 }
+
+/* --- Navigation Bar --- */
+.navbar {
+  background-color: white;
+  padding: 15px 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.navbar-brand {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.navbar-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.navbar-links a:hover {
+  color: var(--primary-color);
+}
+
+/* --- Tables & Dashboard --- */
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  background-color: #f9f9f9;
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+td {
+  font-size: 0.95rem;
+}
+
+/* --- Status Badges --- */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status-saved { background-color: #e0e0e0; color: #555; }
+.status-applied { background-color: #e3f2fd; color: #1976d2; }
+.status-interviewing { background-color: #fff3e0; color: #f57c00; }
+.status-offered { background-color: #e8f5e9; color: #388e3c; }
+.status-rejected { background-color: #ffebee; color: #d32f2f; }
+
+.action-btn {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  margin-right: 10px;
+  font-size: 0.9rem;
+}
+
+.action-btn:hover {
+  color: var(--primary-color);
+}
+
+.action-btn.delete:hover {
+  color: var(--error-color);
+}
+
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
