@@ -5,7 +5,7 @@ import { StatusCodes } from 'http-status-codes';
 
 const {User} = db;
 
-export const protect = async (req, res, next) => {
+export const verifyUser = async (req, res, next) => {
   let token;
 
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {

@@ -3,7 +3,6 @@ import jwt from 'jsonwebtoken';
 import {logger} from '../config/index.js';
 import AppError from '../utils/error/app.error.js'; 
 import { StatusCodes } from 'http-status-codes';
-import { success } from 'zod';
 const {User} = db;
 
 const generateToken = (id) => {
