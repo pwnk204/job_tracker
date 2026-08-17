@@ -7,6 +7,12 @@ export default (sequelize, DataTypes) => {
         foreignKey: "userId",
         as: "user",
       });
+
+      JobApplication.hasMany(models.Note, {
+        foreignKey: "applicationId",
+        as: "notes",
+        onDelete: "CASCADE",
+      });
     }
   }
 

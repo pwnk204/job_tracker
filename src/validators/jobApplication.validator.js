@@ -33,7 +33,7 @@ export const createApplicationSchema = z.object({
 
   jobUrl: z
     .string()
-    .url({ message: "Must be a valid URL" })
+    .url({ message: "Must be a valid JOB URL" })
     .optional()
     .or(z.literal("")),
 

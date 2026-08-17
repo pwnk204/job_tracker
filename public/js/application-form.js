@@ -18,7 +18,6 @@ const errorMsg = document.getElementById("appErrorMsg");
 
 // Initialize Page based on Mode ---
 if (isEditMode) {
- 
   pageTitle.textContent = "Edit Application";
   submitBtn.textContent = "Update Application";
 
@@ -90,3 +89,77 @@ document
       submitBtn.disabled = false;
     }
   });
+
+// --- 3. Notes System (Edit Mode Only) ---
+const notesSection = document.getElementById("notesSection");
+const notesList = document.getElementById("notesList");
+const addNoteBtn = document.getElementById("addNoteBtn");
+const newNoteContent = document.getElementById("newNoteContent");
+
+if (isEditMode) {
+  notesSection.style.display = "block"; // Unhide the section
+  loadNotes();
+}
+
+async function loadNotes() {
+  try {
+    const response = await axios.get(`${BASE_API_URL}/applications/${appId}/notes`);
+    const notes = response.data.data;
+
+    notesList.innerHTML = "";
+
+    if (notes.length === 0) {
+      notesList.innerHTML =
+        '<p style="color: #666; font-size: 0.9rem;">No notes yet.</p>';
+      return;
+    }
+
+    notes.forEach((note) => {
+      const date = new Date(note.createdAt).toLocaleDateString();
+      const div = document.createElement("div");
+      div.style.cssText =
+        "background: #f9f9f9; padding: 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: flex-start;";
+
+      div.innerHTML = `
+        <div>
+          <p style="margin: 0; font-size: 0.95rem;">${note.content}</p>
+          <small style="color: #888; font-size: 0.8rem;">${date}</small>
+        </div>
+        <button type="button" class="action-btn delete" onclick="deleteNote(${note.id})" style="margin: 0;">&times;</button>
+      `;
+      notesList.appendChild(div);
+    });
+  } catch (error) {
+    console.error("Failed to load notes", error);
+  }
+}
+
+addNoteBtn.addEventListener("click", async () => {
+  const content = newNoteContent.value.trim();
+  if (!content) return;
+
+  addNoteBtn.textContent = "Adding...";
+  addNoteBtn.disabled = true;
+
+  try {
+    await axios.post(`${BASE_API_URL}/applications/${appId}/notes`, { content });
+    newNoteContent.value = ""; // Clear input
+    loadNotes(); // Reload the list
+  } catch (error) {
+    alert("Failed to add note.");
+  } finally {
+    addNoteBtn.textContent = "Add Note";
+    addNoteBtn.disabled = false;
+  }
+});
+
+window.deleteNote = async function (noteId) {
+  if (confirm("Delete this note?")) {
+    try {
+      await axios.delete(`${BASE_API_URL}/applications/${appId}/notes/${noteId}`);
+      loadNotes();
+    } catch (error) {
+      alert("Failed to delete note.");
+    }
+  }
+};

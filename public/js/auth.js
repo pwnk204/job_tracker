@@ -21,7 +21,7 @@ if (registerForm) {
     try {
       const response = await axios.post(`${BASE_API_URL}/register`, { firstName, lastName,phoneNumber, email, password });
       
-      if(response.data.sucess) {
+      if(response.data.success) {
          alert('Registration successful! Please log in.');
          window.location.href = '/login.html'; 
       }
@@ -58,7 +58,7 @@ if (loginForm) {
       if(response.data.success) {
          localStorage.setItem('jobTrackerToken', response.data.data.token);
          alert('Login successful!');
-         // window.location.href = '/dashboard.html'; 
+         window.location.href = '/dashboard.html'; 
       }
     } catch (error) {
       const message = error.response?.data?.message || 'Invalid credentials';

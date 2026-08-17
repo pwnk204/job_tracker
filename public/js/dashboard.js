@@ -5,7 +5,6 @@ if (!token) {
 }
 axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-
 document.getElementById("logoutNavBtn").addEventListener("click", () => {
   localStorage.removeItem("jobTrackerToken");
   window.location.href = "/login.html";
@@ -15,36 +14,53 @@ async function loadApplications() {
   const tableBody = document.getElementById("applicationsTableBody");
   const noDataMsg = document.getElementById("noDataMsg");
 
+  // Grab the current values from the inputs
+  const searchInput = document.getElementById("searchInput").value;
+  const statusFilter = document.getElementById("statusFilter").value;
+
   try {
-    const response = await axios.get(`${BASE_API_URL}/applications`);
+    // Pass the values as query parameters in the Axios request
+    const response = await axios.get("/api/v1/applications", {
+      params: {
+        search: searchInput,
+        status: statusFilter,
+      },
+    });
+
     const applications = response.data.data;
 
     tableBody.innerHTML = "";
 
     if (applications.length === 0) {
       noDataMsg.style.display = "block";
+      // If they are searching and find nothing, update the message to make sense
+      noDataMsg.textContent =
+        searchInput || statusFilter
+          ? "No applications match your search criteria."
+          : "No applications found. Add one to get started!";
       return;
     }
 
+    noDataMsg.style.display = "none"; // Hide the message if we have data
+
     applications.forEach((app) => {
       const tr = document.createElement("tr");
-
-      // Determine CSS class for the status badge
       const statusClass = `status-${app.status.toLowerCase()}`;
-
-      const dateText = app.appliedDate ? app.appliedDate : "-";
-      const followUpDate = app.followUpDate ? followUpDate : "-";
+      const savedDate = new Date(app.createdAt).toISOString().split("T")[0];
+      const appliedDate = app.appliedDate ? app.appliedDate : "-";
+      const followUpDate = app.followUpDate ? app.followUpDate : "-";
 
       tr.innerHTML = `
         <td><strong>${app.companyName}</strong></td>
         <td>${app.jobTitle}</td>
-        <td>${app.location}</td>
-        <td>${app.expectedSalary}</td>
+        <td>${app.location || "-"}</td>
+        <td>${app.expectedSalary || "-"}</td>
         <td><span class="status-badge ${statusClass}">${app.status}</span></td>
-        <td>${dateText}</td>
+        <td>${savedDate}</td>
+        <td>${appliedDate}</td>
         <td>${followUpDate}</td>
-        <td>
-        <button class="action-btn edit" onclick="window.location.href='/application-form.html?id=${app.id}'">Edit</button>
+        <td style="white-space: nowrap;">
+          <button class="action-btn edit" onclick="window.location.href='/application-form.html?id=${app.id}'">Edit</button>
           <button class="action-btn delete" onclick="deleteApplication(${app.id})">Delete</button>
         </td>
       `;
@@ -69,4 +85,15 @@ window.deleteApplication = async function (id) {
   }
 };
 
+document.getElementById("searchInput").addEventListener("input", () => {
+  // 'input' fires on every keystroke, instantly filtering the table!
+  loadApplications();
+});
+
+document.getElementById("statusFilter").addEventListener("change", () => {
+  // 'change' fires when a new dropdown option is selected
+  loadApplications();
+});
+
+// Initial load
 loadApplications();

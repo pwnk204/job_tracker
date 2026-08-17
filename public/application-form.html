@@ -97,6 +97,22 @@
                 <button type="submit" class="btn-primary" id="submitBtn">Save Application</button>
             </div>
         </form>
+        <div id="notesSection"
+            style="display: none; margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+            <h3>Application Notes</h3>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 20px; margin-top: 10px;">
+                <input type="text" id="newNoteContent"
+                    placeholder="Type a note (e.g. 'Followed up with recruiter on LinkedIn')"
+                    style="flex: 1; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px;">
+                <button type="button" class="btn-primary" id="addNoteBtn" style="width: auto; padding: 10px 20px;">Add
+                    Note</button>
+            </div>
+
+            <div id="notesList" style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Notes will load here -->
+            </div>
+        </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
