@@ -15,6 +15,8 @@ router
   )
   .get(JobApplicationController.getApplications);
 
+router.route("/stats/analytics").get(JobApplicationController.getAnalytics);
+
 router
   .route("/:id")
   .get(JobApplicationController.getApplicationById)

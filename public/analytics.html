@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Dashboard | Job Tracker</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .dashboard-container { padding: 30px; background: #f8f9fa; }
+    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .grid-panel { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+    
+   
+    .summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+    .summary-card { padding: 15px; text-align: left; }
+    .summary-card h4 { margin: 0; color: #666; font-size: 0.85rem; font-weight: normal; }
+    .summary-card h2 { margin: 10px 0; font-size: 1.8rem; color: #333; }
+    .trend { font-size: 0.8rem; font-weight: bold; }
+    .trend.up { color: #4caf50; }
+    .trend.down { color: #f44336; }
+    
+    .rates-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    
+   
+    .mid-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    .bottom-grid { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 20px; }
+    .attention-grid { display: grid; grid-template-columns: 1fr; gap: 20px; } 
+
+    .section-title { font-size: 1rem; color: #333; margin-top: 0; margin-bottom: 15px; font-weight: 600; }
+
+    
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #eee; }
+    th { color: #888; font-weight: normal; font-size: 0.8rem; }
+    
+   
+    .funnel-row { display: flex; align-items: center; margin-bottom: 10px; font-size: 0.85rem; }
+    .funnel-label { width: 100px; color: #555; }
+    .funnel-bar-container { flex: 1; background: #eee; height: 12px; border-radius: 6px; margin: 0 10px; }
+    .funnel-bar { height: 100%; border-radius: 6px; background: #673ab7; }
+    .funnel-value { width: 40px; text-align: right; font-weight: bold; }
+  </style>
+</head>
+<body style="display: flex;">
+
+
+  <aside class="sidebar">
+    <a href="/dashboard.html" class="sidebar-brand">Job Tracker</a>
+    <div class="sidebar-links">
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/analytics.html" class="active">Analytics</a>
+      <a href="/profile.html">Profile</a>
+      <a href="#" id="logoutNavBtn">Logout</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="dashboard-container">
+      
+  
+      <div class="header-row">
+        <div>
+          <h2 style="margin: 0;">Application Dashboard</h2>
+          <p style="margin: 5px 0 0 0; color: #666; font-size: 0.9rem;">Track and analyze your job application progress</p>
+        </div>
+        <div>
+          <select id="monthFilter" style="padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+            <option value="">All Time</option>
+            <!-- JS will populate past months here -->
+          </select>
+        </div>
+      </div>
+
+     
+      <div class="summary-grid">
+        <div class="grid-panel summary-card">
+          <h4>Total Applications</h4>
+          <h2 id="s-total">0</h2>
+          <div class="trend" id="t-total">-</div>
+        </div>
+        <div class="grid-panel summary-card">
+          <h4>Active Applications</h4>
+          <h2 id="s-active">0</h2>
+          <div class="trend" id="t-active">-</div>
+        </div>
+        <div class="grid-panel summary-card">
+          <h4>Interviews</h4>
+          <h2 id="s-interviews">0</h2>
+          <div class="trend" id="t-interviews">-</div>
+        </div>
+        <div class="grid-panel summary-card">
+          <h4>Offers</h4>
+          <h2 id="s-offers">0</h2>
+          <div class="trend" id="t-offers">-</div>
+        </div>
+        <div class="grid-panel summary-card">
+          <h4>Rejected</h4>
+          <h2 id="s-rejected">0</h2>
+          <div class="trend" id="t-rejected">-</div>
+        </div>
+      </div>
+
+     
+      <div class="rates-grid">
+        <div class="grid-panel summary-card">
+          <h4>Response Rate</h4>
+          <h2 id="r-response">0%</h2>
+        </div>
+        <div class="grid-panel summary-card">
+          <h4>Interview Rate</h4>
+          <h2 id="r-interview">0%</h2>
+        </div>
+        <div class="grid-panel summary-card">
+          <h4>Offer Rate</h4>
+          <h2 id="r-offer">0%</h2>
+        </div>
+        <div class="grid-panel summary-card">
+          <h4>Avg. Time to Interview</h4>
+          <h2 id="r-avgTime">0 days</h2>
+        </div>
+      </div>
+
+      <div class="mid-grid">
+        <div class="grid-panel">
+          <h3 class="section-title">Application Pipeline</h3>
+          <div style="display: flex; justify-content: space-between; text-align: center; margin-top: 30px;">
+            <div><div style="font-size: 0.8rem; color: white; background: #673ab7; padding: 4px 12px; border-radius: 12px; margin-bottom: 10px;">Applied</div><strong id="p-applied" style="font-size: 1.5rem;">0</strong></div>
+            <div><div style="font-size: 0.8rem; color: white; background: #3f51b5; padding: 4px 12px; border-radius: 12px; margin-bottom: 10px;">Screening</div><strong id="p-screening" style="font-size: 1.5rem;">0</strong></div>
+            <div><div style="font-size: 0.8rem; color: white; background: #00bcd4; padding: 4px 12px; border-radius: 12px; margin-bottom: 10px;">Assessment</div><strong id="p-assessment" style="font-size: 1.5rem;">0</strong></div>
+            <div><div style="font-size: 0.8rem; color: white; background: #4caf50; padding: 4px 12px; border-radius: 12px; margin-bottom: 10px;">Interview</div><strong id="p-interview" style="font-size: 1.5rem;">0</strong></div>
+            <div><div style="font-size: 0.8rem; color: white; background: #ff9800; padding: 4px 12px; border-radius: 12px; margin-bottom: 10px;">Final Round</div><strong id="p-final" style="font-size: 1.5rem;">0</strong></div>
+            <div><div style="font-size: 0.8rem; color: white; background: #ffc107; padding: 4px 12px; border-radius: 12px; margin-bottom: 10px;">Offer</div><strong id="p-offer" style="font-size: 1.5rem;">0</strong></div>
+          </div>
+        </div>
+        <div class="grid-panel">
+          <h3 class="section-title">Application Status Distribution</h3>
+          <div style="height: 200px;"><canvas id="distributionChart"></canvas></div>
+        </div>
+      </div>
+
+     
+      <div class="bottom-grid">
+        <div class="grid-panel">
+          <h3 class="section-title">Applications Over Time</h3>
+          <div style="height: 200px;"><canvas id="timeChart"></canvas></div>
+        </div>
+        <div class="grid-panel">
+          <h3 class="section-title">Conversion Funnel</h3>
+          <div id="funnelContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="grid-panel">
+          <h3 class="section-title">Applications by Company (Top 5)</h3>
+          <table>
+            <thead><tr><th>Company</th><th>Applications</th><th>Interview</th><th>Offer</th></tr></thead>
+            <tbody id="companyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+     
+      <div class="attention-grid">
+        <div class="grid-panel">
+          <h3 class="section-title">Requires Attention</h3>
+          <table>
+            <tbody id="attentionTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/js/analytics.js"></script>
+</body>
+</html>

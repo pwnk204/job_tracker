@@ -7,6 +7,7 @@ import apiRoutes from "./routes/index.js"
 import { globalErrorHandler } from "./middlewares/index.js";
 import {logger} from "./config/index.js";
 import { MorganMiddleware } from "./middlewares/index.js";
+import { EmailService } from "./services/index.js";
 
 dotenv.config();
 
@@ -36,6 +37,7 @@ app.use(globalErrorHandler);
 
 const port = process.env.PORT || 3000;
 
+EmailService.startReminderJob();
 app.listen(port, () => {
   console.log(`Server is up and listening on port ${port}`);
 });
