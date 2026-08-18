@@ -26,10 +26,9 @@ app.use(MorganMiddleware);
 
 app.use(cookieParser());
 
-
-// app.get("/", (req, res) => {
-//   res.send("Hey, basic setup is working");
-// });
+app.get('/', (req, res) => {
+  res.redirect('/analytics.html');
+});
 
 app.use('/api', apiRoutes);
 

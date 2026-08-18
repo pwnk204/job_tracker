@@ -13,6 +13,16 @@ export default (sequelize, DataTypes) => {
         as: "notes",
         onDelete: "CASCADE",
       });
+
+      JobApplication.belongsTo(models.Company, {
+        foreignKey: "companyId",
+        as: "company",
+      });
+
+      JobApplication.belongsTo(models.JobListing, {
+        foreignKey: "jobListingId",
+        as: "jobListing",
+      });
     }
   }
 
@@ -26,6 +36,14 @@ export default (sequelize, DataTypes) => {
       userId: {
         type: DataTypes.INTEGER,
         allowNull: false,
+      },
+      companyId: {
+        type: DataTypes.INTEGER,
+        allowNull: true, 
+      },
+      jobListingId: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
       },
       companyName: {
         type: DataTypes.STRING,

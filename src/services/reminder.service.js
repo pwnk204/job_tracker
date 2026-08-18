@@ -62,6 +62,6 @@ const checkAndSendReminders = async () => {
 export const startReminderJob = () => {
   cron.schedule("01 01 * * *", checkAndSendReminders);
   logger.info(
-    "Cron Job initialized: Follow-up Reminders scheduled for 08:00 AM daily.",
+    "Cron Job initialized: Follow-up Reminders scheduled for daily.",
   );
 };

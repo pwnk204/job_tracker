@@ -58,7 +58,7 @@ if (loginForm) {
       if(response.data.success) {
          localStorage.setItem('jobTrackerToken', response.data.data.token);
          alert('Login successful!');
-         window.location.href = '/dashboard.html'; 
+         window.location.href = '/analytics.html'; 
       }
     } catch (error) {
       const message = error.response?.data?.message || 'Invalid credentials';
